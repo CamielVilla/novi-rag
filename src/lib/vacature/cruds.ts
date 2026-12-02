@@ -5,7 +5,9 @@ import type { Vacature } from '@/lib/vacature/schema';
 import { embeddingTekst, maakEmbedding } from '@/lib/vacature/embedding';
 
 // Les 13: drempelwaarde en maximum voor zoeken op betekenis. De drempel is gekozen door te testen met echte zoekvragen.
-const MATCH_THRESHOLD = 0.4;
+// RAG: verlaagd van 0.4 naar 0.3 na testen met de voorbeelddata uit supabase/seed.sql. Bij "frontend-functie" scoorde
+// Junior Frontend Developer 0.37 en de andere vacatures hooguit 0.29: de sprong zit tussen 0.29 en 0.37.
+const MATCH_THRESHOLD = 0.3;
 const MATCH_COUNT = 5;
 
 // TODO (RAG): kies een drempelwaarde en een maximum aantal chunks voor het ophalen, door te testen met echte vragen
