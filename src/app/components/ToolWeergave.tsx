@@ -1,9 +1,8 @@
 // Les 12: één component dat per tool en per state laat zien wat er gebeurt (onderdeel 3 van het huiswerk)
 import type { ChatAddToolApproveResponseFunction } from 'ai';
 import type { ChatMessagePart } from '@/lib/chat/types';
-// Les 13: kaart voor goedkeuring en lijst met opgeslagen resultaten
+// Les 13: kaart voor goedkeuring
 import GoedkeuringKaart from '@/app/components/GoedkeuringKaart';
-import OpgeslagenResultaten from '@/app/components/OpgeslagenResultaten';
 import VacatureKaart from '@/app/components/VacatureKaart';
 import VacatureLijst from '@/app/components/VacatureLijst';
 
@@ -55,12 +54,6 @@ export default function ToolWeergave({ part, addToolApprovalResponse }: ToolWeer
             if (part.state === 'output-denied') return <p className="text-sm text-gray-500">De vacature is niet opgeslagen.</p>;
             if (part.state === 'output-error') return <Fout tekst="De vacature kon niet worden opgeslagen." />;
             return <Bezig tekst="Opslaan voorbereiden..." />;
-
-        // Les 13: zoeken op betekenis in de opgeslagen vacatures
-        case 'tool-zoekOpgeslagenVacatures':
-            if (part.state === 'output-available') return <OpgeslagenResultaten resultaten={part.output} />;
-            if (part.state === 'output-error') return <Fout tekst="Zoeken in de opgeslagen vacatures is mislukt." />;
-            return <Bezig tekst="Zoeken in je opgeslagen vacatures..." />;
 
         // TODO (RAG): voeg een case toe voor 'tool-zoekInVacatureteksten', met een weergave voor elke state.
         //             Toon bij output-available de bronnen met <BronnenLijst bronnen={bronnenUit(part.output)} />

@@ -8,7 +8,7 @@ Werk je in je eigen project? Volg dezelfde stappen, maar met je eigen tabel en j
 
 Volg `STARTPROJECT.md`: `.env.local` invullen, `supabase/setup.sql` en `supabase/seed.sql` uitvoeren, `npm install` en `npm run dev`. Open daarna één keer `http://localhost:3000/api/embeddings-vullen`.
 
-**Klaar als:** de chat werkt, en "Heb ik een opgeslagen vacature voor een frontend-functie?" de vacature van Pixelpeer vindt.
+**Klaar als:** de chat werkt, en op de pagina Opgeslagen vacatures de zes voorbeeldvacatures staan, met vergelijkbare vacatures erbij.
 
 ## Stap 1. Tabel en zoekfunctie in Supabase
 
@@ -61,9 +61,9 @@ Maak in `src/lib/vacature/cruds.ts` de functie `zoekInChunks(vraag)`: een embedd
 
 ## Stap 7. Variant 2: RAG als tool
 
-- `src/lib/tools/zoekInVacatureteksten.ts`: maak de tool, met een zelfstandige zoekvraag als input en een description die hem onderscheidt van `zoekOpgeslagenVacatures`.
+- `src/lib/tools/zoekInVacatureteksten.ts`: maak de tool, met een zelfstandige zoekvraag als input en een description die duidelijk maakt wanneer het model hem gebruikt, en wanneer `zoekVacatures`.
 - `src/lib/tools/index.ts`: voeg de tool toe.
-- `route.ts`: voeg de tool toe aan `activeTools`, en zet `RAG_ALTIJD_OPHALEN` op `false`.
+- `route.ts`: voeg de tool toe aan `activeTools` in `prepareStep`. Vergeet je dit, dan kan het model de tool nooit aanroepen. Zet daarna `RAG_ALTIJD_OPHALEN` op `false`.
 - `src/app/components/ToolWeergave.tsx`: voeg een case toe, met `<BronnenLijst bronnen={bronnenUit(part.output)} />` bij `output-available`.
 
 **Klaar als:** de vervolgvraag "En krijg je daar een opleidingsbudget?" na een vraag over Wolkenwerk ook werkt.

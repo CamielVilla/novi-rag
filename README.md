@@ -111,6 +111,7 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 
 - Kiest het model je oude zoektool in plaats van de nieuwe? Maak in beide descriptions duidelijk waar de tool wel en niet voor is, bijvoorbeeld "alleen titel, niveau en vaardigheden" tegenover "de volledige tekst, zoals arbeidsvoorwaarden".
 - Test in een nieuw gesprek. Oude, foute antwoorden in de chatgeschiedenis sturen het model ook.
+- Roept het model je nieuwe tool nooit aan? Controleer of hij in `activeTools` in `prepareStep` staat. Staat hij daar niet, dan krijgt het model de tool niet te zien.
 </details>
 
 > **Beantwoord daarna de volgende vragen:**
@@ -146,4 +147,3 @@ Voeg een paar eigen markdown-documenten toe, zoals een FAQ of handleiding van je
 Lever de link naar de repository in met jouw werkende Next.js-applicatie. In de `README.md` staan jouw antwoorden op de reflectievragen, je SQL-functie, je gekozen chunkgrootte, overlap, drempelwaarde en maximum, en je testset met de resultaten uit onderdeel 5.
 
 **Let op:** lever je API-keys nooit in. Dit geldt voor je OpenAI API-key, je Supabase secret key en de key van je externe API. Neem deze niet op in je broncode, README.md, screenshots of Git-repository. De applicatie moet de sleutels uit `.env.local` lezen.
-# novi-rag

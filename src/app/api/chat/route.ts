@@ -24,13 +24,11 @@ export async function POST(request: Request) {
 Gebruik zoekVacatures als de gebruiker naar openstaande vacatures vraagt, en verzin nooit zelf vacatures, aantallen of salarissen. Vraag door als niet duidelijk is naar welke functie of vaardigheid de gebruiker zoekt.
 Gebruik analyseerVacature elke keer als de gebruiker een vacaturetekst plakt, ook als een eerdere analyse in het gesprek is mislukt.
 Roep direct na een geslaagde analyseerVacature slaVacatureOp aan met de geanalyseerde vacature, zodat de gebruiker het opslaan kan goedkeuren. Als slaVacatureOp niet wordt goedgekeurd, probeer die tool dan niet opnieuw.
-Gebruik zoekOpgeslagenVacatures als de gebruiker vraagt naar vacatures die hij eerder heeft opgeslagen.
 Als een tool een fout geeft, leg dat kort uit zonder technische details.
 Antwoord in het Nederlands in maximaal 5 zinnen. Schrijf geen tekst als je zoekVacatures, analyseerVacature of slaVacatureOp gebruikt, de resultaten verschijnen al als kaartjes in de chat. Na het opslaan of weigeren schrijf je hooguit één korte zin, zonder de gegevens van de vacature te herhalen. Noem ook bij de andere tools geen titels, links of opsommingen van vacatures, maar geef hooguit een korte samenvatting of stel een vervolgvraag.`
   // TODO (RAG): voeg regels toe voor vragen over de inhoud van opgeslagen vacatures: alleen de gevonden fragmenten gebruiken,
   //             eerlijk zeggen als het antwoord er niet in staat, en de vacature noemen waar het antwoord vandaan komt.
   //             Laat het model elk fragment apart lezen: "een leaseauto bieden we niet" gaat ook over een leaseauto.
-  //             Na zoekOpgeslagenVacatures noemt het model geen titels, maar bij RAG juist wel.
   const TEMPERATURE = 0.7
   const MAX_OUTPUT_TOKENS = 500
   // Les 12: maximaal aantal stappen per vraag, zodat het model niet eindeloos tools blijft aanroepen
@@ -74,8 +72,8 @@ Antwoord in het Nederlands in maximaal 5 zinnen. Schrijf geen tekst als je zoekV
         }
 
         // In alle andere stappen is slaVacatureOp niet beschikbaar
-        // TODO (RAG): voeg zoekInVacatureteksten toe aan activeTools bij de tool-variant
-        return { activeTools: ['zoekVacatures', 'analyseerVacature', 'zoekOpgeslagenVacatures'] };
+        // TODO (RAG): voeg zoekInVacatureteksten toe aan activeTools. Vergeet je dit, dan kan het model de tool nooit aanroepen.
+        return { activeTools: ['zoekVacatures', 'analyseerVacature'] };
       },
       // Les 12: stop na maximaal MAX_STAPPEN stappen, of meteen nadat zoekVacatures is uitgevoerd.
       // Zo schrijft het model na de zoekresultaten geen tekst meer en staan alleen de kaartjes in de chat.
