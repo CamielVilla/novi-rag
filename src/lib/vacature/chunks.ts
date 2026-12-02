@@ -3,7 +3,8 @@
 // RAG (kant-en-klaar): knipt een tekst in stukken van ongeveer `grootte` tekens, die `overlap` tekens overlappen.
 // Geplakte teksten hebben vaak geen witregels meer, daarom knippen we op lengte en schuiven we op naar de laatste punt,
 // zodat een zin niet halverwege stopt. De grootte en overlap kies je zelf in de oefening.
-export function maakChunks(tekst: string, grootte = 800, overlap = 150) {
+// De standaardwaarden passen bij de voorbeeldvacatures (1100 tot 1900 tekens). Pas ze aan na de oefening.
+export function maakChunks(tekst: string, grootte = 400, overlap = 100) {
     const chunks: string[] = [];
     let start = 0;
 

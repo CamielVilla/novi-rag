@@ -13,6 +13,7 @@ export async function GET() {
     // TODO: haal alle vacatures op die nog geen chunks hebben
     // TODO: indexeer elke vacature met je functie indexeerVacature() uit src/lib/vacature/chunks.ts
     // TODO: geef terug hoeveel vacatures en chunks er zijn bijgewerkt
+    // Tip: verander je later de chunkgrootte, dan moeten alle vacatures opnieuw. Maak daarvoor een optie, bijvoorbeeld /api/chunks-vullen?opnieuw=1
 
     return Response.json({ bijgewerkt: 0 });
 }

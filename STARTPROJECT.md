@@ -17,7 +17,8 @@ Je kunt bij elke les kiezen: je bouwt verder op je eigen project, of je gebruikt
 - `setup.sql` bevat ook alles uit de les over embeddings & vector search: pgvector, de kolom `embedding` en de functies `match_vacatures` en `vergelijkbare_vacatures`.
 - Heb je de voorbeeldvacatures uit `seed.sql` toegevoegd? Open dan één keer `http://localhost:3000/api/embeddings-vullen`, zodat ze een embedding krijgen. Die route werkt al.
 - De SQL voor deze les schrijf je zelf in `supabase/les14.sql`: de tabel voor de chunks en de functie om ze op te halen. Voer die daarna uit in de SQL Editor, en werk de types bij.
-- Zodra je `/api/chunks-vullen` hebt gebouwd, open je die één keer in de browser, zodat ook de voorbeeldvacatures chunks krijgen.
+- Zodra je `/api/chunks-vullen` hebt gebouwd, open je die één keer in de browser, zodat ook de voorbeeldvacatures chunks krijgen. Verander je daarna de chunkgrootte, dan moeten alle chunks opnieuw.
+- Het hele traject van startpunt naar eindpunt staat stap voor stap in `STAPPENPLAN.md`.
 
 ## De types van Supabase
 

@@ -5,7 +5,7 @@ In de opdracht over embeddings & vector search kon je chatbot op betekenis zoeke
 Je kiest zelf waar je aan werkt:
 
 - **Je eigen project:** je bouwt verder op je chatbot met je eigen onderwerp, zoals recepten of evenementen.
-- **Het startproject van de docent:** je werkt met de vacatures uit de lessen. In het startproject staan TODO's die je op weg helpen. Volg eerst de stappen in `STARTPROJECT.md`: daarmee zet je je eigen Supabase-project gelijk met dat van de docent, met voorbeeldvacatures om mee te testen.
+- **Het startproject van de docent:** je werkt met de vacatures uit de lessen. In het startproject staan TODO's die je op weg helpen. Volg eerst de stappen in `STARTPROJECT.md`: daarmee zet je je eigen Supabase-project gelijk met dat van de docent, met voorbeeldvacatures om mee te testen. Daarna helpt `STAPPENPLAN.md` je stap voor stap van het startpunt naar het eindpunt, met bij elke stap een controle.
 
 Je zoekt geen nieuwe documenten. Je gebruikt de teksten die al in je tabel staan, zoals de volledige vacaturetekst, een recept met bereiding of de beschrijving van een evenement.
 
@@ -37,6 +37,7 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 - Om de chunks op te slaan, heb je het id van het nieuwe item nodig. Met `.select('id').single()` na de insert krijg je dat terug.
 - `maakChunks()` staat kant-en-klaar in `src/lib/vacature/chunks.ts` in het startproject. Werk je in je eigen project, kopieer de functie dan. Geplakte teksten hebben vaak geen witregels meer: de functie knipt daarom op lengte, en schuift op naar de laatste punt, zodat een zin niet halverwege stopt.
 - Werk na het aanmaken van de tabel je types bij met `supabase gen types`.
+- Verander je later je chunkgrootte of je embedding-tekst? Dan kloppen je bestaande chunks niet meer: indexeer alles opnieuw. Herstart ook je dev server, anders gebruikt hij soms nog de oude instelling.
 </details>
 
 > **Beantwoord de volgende vragen voordat je verdergaat:**
@@ -61,6 +62,8 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 
 - Met een `join` op je tabel met items krijg je bij elke chunk meteen de titel erbij.
 - De drempelwaarde ligt bij chunks vaak lager dan bij je zoekfunctie op samenvattingen. Een korte vraag en een stuk tekst lijken minder op elkaar dan twee samenvattingen.
+- Zet tijdelijk een `console.log` met de scores zonder drempel. Dan zie je waar de grens tussen relevant en niet relevant ligt.
+- Let op ontkenningen: een zin als "een leaseauto bieden we niet" gaat ook over een leaseauto, en scoort dus hoog. Haal daarom genoeg chunks op, en laat het model elk fragment lezen.
 </details>
 
 > **Beantwoord daarna de volgende vragen:**
@@ -102,6 +105,13 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 - De description maakt duidelijk wanneer het model deze tool gebruikt, en wanneer een van je andere tools.
 - Elke state van de tool heeft een eigen weergave in de chat, en bij `output-available` zie je de bronnen.
 - Je kiest welke variant je in je applicatie houdt, of je laat ze allebei bestaan met een instelling.
+
+<details>
+<summary>Loop je vast? 🔍</summary>
+
+- Kiest het model je oude zoektool in plaats van de nieuwe? Maak in beide descriptions duidelijk waar de tool wel en niet voor is, bijvoorbeeld "alleen titel, niveau en vaardigheden" tegenover "de volledige tekst, zoals arbeidsvoorwaarden".
+- Test in een nieuw gesprek. Oude, foute antwoorden in de chatgeschiedenis sturen het model ook.
+</details>
 
 > **Beantwoord daarna de volgende vragen:**
 >

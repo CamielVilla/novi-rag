@@ -29,6 +29,7 @@ Als een tool een fout geeft, leg dat kort uit zonder technische details.
 Antwoord in het Nederlands in maximaal 5 zinnen. Schrijf geen tekst als je zoekVacatures, analyseerVacature of slaVacatureOp gebruikt, de resultaten verschijnen al als kaartjes in de chat. Na het opslaan of weigeren schrijf je hooguit één korte zin, zonder de gegevens van de vacature te herhalen. Noem ook bij de andere tools geen titels, links of opsommingen van vacatures, maar geef hooguit een korte samenvatting of stel een vervolgvraag.`
   // TODO (RAG): voeg regels toe voor vragen over de inhoud van opgeslagen vacatures: alleen de gevonden fragmenten gebruiken,
   //             eerlijk zeggen als het antwoord er niet in staat, en de vacature noemen waar het antwoord vandaan komt.
+  //             Laat het model elk fragment apart lezen: "een leaseauto bieden we niet" gaat ook over een leaseauto.
   //             Na zoekOpgeslagenVacatures noemt het model geen titels, maar bij RAG juist wel.
   const TEMPERATURE = 0.7
   const MAX_OUTPUT_TOKENS = 500
