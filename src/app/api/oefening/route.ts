@@ -1,10 +1,10 @@
 // RAG (oefening "chunks verkennen", kant-en-klaar): open /api/oefening in de browser.
 // Je hoeft hier niets te bouwen. Verander VRAAG, TEKST of INSTELLINGEN, ververs de pagina en vergelijk de resultaten.
 // Werk je in je eigen project? Kopieer dit bestand en maakChunks(), en zet je eigen lange tekst en vraag erin.
-import { cosineSimilarity, embedMany } from 'ai';
 import { connection } from 'next/server';
 import { maakChunks } from '@/lib/vacature/chunks';
 import { EMBEDDING_MODEL } from '@/lib/vacature/embedding';
+import {cosineSimilarity, embedMany} from "ai";
 
 // Een vraag waarvan het antwoord in één zin van de tekst staat
 const VRAAG = 'Krijg je een leaseauto?';
@@ -25,10 +25,7 @@ const TEKST =
 
 // Drie groottes met overlap, en één keer zonder overlap. Houd de overlap kleiner dan de helft van de grootte.
 const INSTELLINGEN = [
-    { grootte: 300, overlap: 100 },
-    { grootte: 800, overlap: 150 },
-    { grootte: 1500, overlap: 150 },
-    { grootte: 800, overlap: 0 },
+    { grootte: 2, overlap: 1 },
 ];
 
 export async function GET() {
