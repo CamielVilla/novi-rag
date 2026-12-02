@@ -24,7 +24,7 @@ Je kunt bij elke les kiezen: je bouwt verder op je eigen project, of je gebruikt
 `src/lib/supabase/database.types.ts` past bij `supabase/setup.sql`. Voeg je zelf tabellen, kolommen of functies toe, werk de types dan bij:
 
 ```bash
-npx supabase gen types typescript --project-id <jouw-project-id> > src/lib/supabase/database.types.ts
+npx supabase gen types typescript --remote=<jouw-project-id> > src/lib/supabase/database.types.ts
 ```
 
 Je project-id vind je in het Supabase-dashboard onder Project Settings. Ben je nog niet ingelogd bij de Supabase CLI, voer dan eerst `npx supabase login` uit.
