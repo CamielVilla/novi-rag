@@ -1,7 +1,10 @@
-// RAG (oefening "chunks verkennen"): open /api/oefening in de browser.
-// Werk je in je eigen project? Kopieer dit bestand en plak je eigen lange tekst bij TEKST, en een eigen vraag bij VRAAG.
+// RAG (oefening "chunks verkennen", kant-en-klaar): open /api/oefening in de browser.
+// Je hoeft hier niets te bouwen. Verander VRAAG, TEKST of INSTELLINGEN, ververs de pagina en vergelijk de resultaten.
+// Werk je in je eigen project? Kopieer dit bestand en maakChunks(), en zet je eigen lange tekst en vraag erin.
+import { cosineSimilarity, embedMany } from 'ai';
+import { connection } from 'next/server';
 import { maakChunks } from '@/lib/vacature/chunks';
-// TODO: importeer ook embedMany en cosineSimilarity uit 'ai', en EMBEDDING_MODEL uit '@/lib/vacature/embedding'
+import { EMBEDDING_MODEL } from '@/lib/vacature/embedding';
 
 // Een vraag waarvan het antwoord in één zin van de tekst staat
 const VRAAG = 'Krijg je een leaseauto?';
@@ -20,25 +23,36 @@ const TEKST =
     'Ons kantoor ligt aan het water, met uitzicht op de schepen, en op vrijdag eten we samen. ' +
     'Solliciteren? Stuur je cv en een korte motivatie. Na een kennismakingsgesprek volgt een technisch gesprek, waarin je samen met twee developers een probleem uit onze praktijk bespreekt.';
 
-// Drie groottes met overlap, en één keer zonder overlap
+// Drie groottes met overlap, en één keer zonder overlap. Houd de overlap kleiner dan de helft van de grootte.
 const INSTELLINGEN = [
-    { grootte: 300, overlap: 150 },
+    { grootte: 300, overlap: 100 },
     { grootte: 800, overlap: 150 },
     { grootte: 1500, overlap: 150 },
     { grootte: 800, overlap: 0 },
 ];
 
 export async function GET() {
+    // Altijd bij een request uitvoeren, nooit vooraf tijdens de build
+    await connection();
+
     const resultaten = [];
 
     for (const { grootte, overlap } of INSTELLINGEN) {
         const chunks = maakChunks(TEKST, grootte, overlap);
 
-        // TODO: maak met embedMany() in één keer de embeddings van de vraag en van alle chunks: values: [VRAAG, ...chunks]
-        // TODO: bereken met cosineSimilarity() per chunk de score ten opzichte van de vraag, en sorteer van hoog naar laag
-        // TODO: voeg de beste chunk en zijn score toe aan het resultaat hieronder
+        // In één keer de embeddings van de vraag en van alle chunks: de eerste is de vraag
+        const { embeddings } = await embedMany({ model: EMBEDDING_MODEL, values: [VRAAG, ...chunks] });
+        const [vraagEmbedding, ...chunkEmbeddings] = embeddings;
 
-        resultaten.push({ grootte, overlap, aantalChunks: chunks.length, chunks });
+        // Per chunk de score ten opzichte van de vraag, van hoog naar laag
+        const scores = chunks
+            .map((chunk, index) => ({
+                score: Number(cosineSimilarity(vraagEmbedding, chunkEmbeddings[index]).toFixed(3)),
+                chunk,
+            }))
+            .sort((a, b) => b.score - a.score);
+
+        resultaten.push({ grootte, overlap, aantalChunks: chunks.length, besteChunk: scores[0], alleScores: scores });
     }
 
     return Response.json({ vraag: VRAAG, tekens: TEKST.length, resultaten });

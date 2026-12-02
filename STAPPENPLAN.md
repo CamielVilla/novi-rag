@@ -27,7 +27,7 @@ npx supabase gen types typescript --remote=<jouw-project-id> > src/lib/supabase/
 
 ## Stap 2. Oefening: kies je chunkgrootte
 
-Werk de TODO's uit in `src/app/api/oefening/route.ts` en open `/api/oefening`. Vergelijk de instellingen en kies een grootte en overlap. Zet die als standaardwaarden in `maakChunks()` in `src/lib/vacature/chunks.ts`.
+Open `/api/oefening` in de browser. Die route staat al klaar: je ziet per instelling de chunks, de beste chunk en de scores. Verander `VRAAG`, `TEKST` of `INSTELLINGEN` in `src/app/api/oefening/route.ts`, ververs de pagina en vergelijk. Kies daarna een grootte en overlap. Zet die als standaardwaarden in `maakChunks()` in `src/lib/vacature/chunks.ts`.
 
 **Klaar als:** je kunt uitleggen waarom je grootte en overlap bij je teksten passen. Voor de voorbeeldvacatures werkt 400 tekens met 100 overlap goed.
 
