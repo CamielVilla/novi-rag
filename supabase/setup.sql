@@ -32,6 +32,9 @@ alter table public.vacatures enable row level security;
 
 -- Embeddings en zoeken op betekenis (uit de les over embeddings & vector search)
 create extension if not exists vector with schema extensions;
+-- Stond pgvector al in het schema public, bijvoorbeeld na create extension vector; zonder schema? Dan zet deze regel hem
+-- in het schema extensions, zodat extensions.vector hieronder bestaat. Staat hij er al, dan verandert er niets.
+alter extension vector set schema extensions;
 
 alter table public.vacatures
   add column if not exists embedding extensions.vector(1536);
