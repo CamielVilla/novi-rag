@@ -5,7 +5,10 @@ import { zoekOpBetekenis } from '@/lib/vacature/cruds';
 
 export const zoekOpgeslagenVacatures = tool({
     description:
-        'Zoek op betekenis in de vacatures die de gebruiker eerder heeft opgeslagen in zijn eigen database. Niet gebruiken voor nieuwe, openstaande vacatures: daarvoor is zoekVacatures.',
+        // RAG: description aangescherpt. Deze tool zoekt alleen in titel, niveau en vaardigheden, dus niet bij vragen over de inhoud van de tekst
+        'Zoek opgeslagen vacatures op functie, vaardigheden of niveau. Deze tool kent alleen de titel, het niveau en de vaardigheden. ' +
+        'Niet gebruiken voor vragen over de inhoud van een vacature, zoals arbeidsvoorwaarden, salaris, thuiswerken, taken of eisen: daarvoor is zoekInVacatureteksten. ' +
+        'Niet gebruiken voor nieuwe, openstaande vacatures: daarvoor is zoekVacatures.',
     inputSchema: z.object({
         zoekvraag: z.string().describe('Waar de gebruiker naar zoekt, in eigen woorden, bijvoorbeeld "frontend met React"'),
         niveau: z
