@@ -19,13 +19,13 @@ Probeer niet alleen de code werkend te krijgen, maar ook te begrijpen wat je doe
 
 ### 1. Knip je teksten in chunks en sla ze op
 
-Maak in Supabase een tabel voor de chunks van je teksten, bijvoorbeeld `vacature_chunks` of `recept_chunks`. Schrijf een functie die een tekst in chunks knipt, en zorg dat elk item bij het opslaan meteen wordt geïndexeerd: knippen, embedden en opslaan.
+Maak in Supabase een tabel voor de chunks van je teksten, bijvoorbeeld `vacature_chunks` of `recept_chunks`. Gebruik voor het knippen de functie `maakChunks()` uit het startproject, of schrijf een eigen variant. Zorg dat elk item bij het opslaan meteen wordt geïndexeerd: knippen, embedden en opslaan.
 
 Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 
 - De oorspronkelijke tekst van elk item staat in je tabel. Werk je in je eigen project en sla je die nog niet op? Voeg dan eerst een kolom toe.
 - Elke chunk hoort bij één item. Wordt een item verwijderd, dan verdwijnen de chunks vanzelf.
-- De grootte en de overlap van je chunks heb je gekozen door te testen, zoals in de oefening in de les.
+- De grootte en de overlap van je chunks heb je gekozen door te testen, zoals in de oefening in de les. In je README leg je uit waarom ze bij jouw teksten passen.
 - Bij het embedden staat boven elke chunk een korte aanduiding van het item, zoals de titel. Zo hoort een losse zin nog bij het juiste item.
 - Je maakt de embeddings van alle chunks van een item in één keer met `embedMany()`.
 - Items die al in je tabel stonden, hebben na het draaien van een klein script of een tijdelijke Route Handler ook chunks.
@@ -35,7 +35,7 @@ Zorg ervoor dat je applicatie minimaal aan de volgende eisen voldoet:
 
 - Met `references public.vacatures(id) on delete cascade` koppel je een chunk aan een item, en verdwijnt hij vanzelf als het item wordt verwijderd.
 - Om de chunks op te slaan, heb je het id van het nieuwe item nodig. Met `.select('id').single()` na de insert krijg je dat terug.
-- Geplakte teksten hebben vaak geen witregels meer. Knip dan op lengte, en schuif op naar de laatste punt, zodat een zin niet halverwege stopt.
+- `maakChunks()` staat kant-en-klaar in `src/lib/vacature/chunks.ts` in het startproject. Werk je in je eigen project, kopieer de functie dan. Geplakte teksten hebben vaak geen witregels meer: de functie knipt daarom op lengte, en schuift op naar de laatste punt, zodat een zin niet halverwege stopt.
 - Werk na het aanmaken van de tabel je types bij met `supabase gen types`.
 </details>
 

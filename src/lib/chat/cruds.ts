@@ -32,7 +32,9 @@ export async function saveChat(id: string, messages: UIMessage[]) {
         .from("chats_ai_bot")
         .upsert({
             id,
-            messages: messages as unknown as Json,
+            // RAG: NonNullable, zodat dit ook werkt met types die opnieuw zijn gegenereerd met supabase gen types
+            // (een kolom jsonb not null wordt daar NonNullable<Json>)
+            messages: messages as unknown as NonNullable<Json>,
             updated_at: new Date().toISOString()
         })
 
