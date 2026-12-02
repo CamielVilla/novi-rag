@@ -5,7 +5,7 @@ In de opdracht over embeddings & vector search kon je chatbot op betekenis zoeke
 Je kiest zelf waar je aan werkt:
 
 - **Je eigen project:** je bouwt verder op je chatbot met je eigen onderwerp, zoals recepten of evenementen.
-- **Het startproject van de docent:** je werkt met de vacatures uit de lessen. In het startproject staan TODO's die je op weg helpen.
+- **Het startproject van de docent:** je werkt met de vacatures uit de lessen. In het startproject staan TODO's die je op weg helpen. Volg eerst de stappen in `STARTPROJECT.md`: daarmee zet je je eigen Supabase-project gelijk met dat van de docent, met voorbeeldvacatures om mee te testen.
 
 Je zoekt geen nieuwe documenten. Je gebruikt de teksten die al in je tabel staan, zoals de volledige vacaturetekst, een recept met bereiding of de beschrijving van een evenement.
 
